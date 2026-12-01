@@ -1,0 +1,72 @@
+{
+  "name": "mydebug-port-killer",
+  "displayName": "MyDebug Port Killer",
+  "description": "See which process is listening on which port and kill it without leaving the editor.",
+  "version": "0.1.0",
+  "publisher": "optona",
+  "license": "Apache-2.0",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mustafaergan/portkiller"
+  },
+  "bugs": {
+    "url": "https://github.com/mustafaergan/portkiller/issues"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "port",
+    "kill",
+    "process",
+    "address already in use",
+    "netstat"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "panel": [
+        {
+          "id": "portKiller",
+          "title": "Port Killer",
+          "icon": "media/view.svg"
+        }
+      ]
+    },
+    "views": {
+      "portKiller": [
+        {
+          "type": "webview",
+          "id": "portKiller.view",
+          "name": "Port Killer"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "portKiller.killOnPort",
+        "title": "Port Killer: Kill Process on Port…"
+      },
+      {
+        "command": "portKiller.show",
+        "title": "Port Killer: Show"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.4.0"
+  }
+}

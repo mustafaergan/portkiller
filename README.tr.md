@@ -6,6 +6,8 @@ IntelliJ IDEA eklentisi: hangi portu hangi sürecin dinlediğini gösterir ve ID
 
 [English](README.md)
 
+VS Code için de var: aynı panel eklenti olarak [`vscode/`](vscode/README.md) klasöründe.
+
 ## Ne yapar
 
 - **Port Killer** araç penceresi (altta): dinleyen bütün TCP portları; adres, PID, süreç adı ve komut satırı.

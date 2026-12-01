@@ -6,6 +6,8 @@ For the "address already in use" moments: a server that did not shut down, a deb
 
 [Türkçe](README.tr.md)
 
+Also for VS Code: the same panel as an extension, in [`vscode/`](vscode/README.md).
+
 ## What it does
 
 - **Port Killer** tool window (bottom): every listening TCP port with its address, PID, process name and command line.
