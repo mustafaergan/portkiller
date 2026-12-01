@@ -1,0 +1,35 @@
+<idea-plugin>
+    <id>com.optona.portkiller</id>
+    <name>MyDebug Port Killer</name>
+    <vendor url="https://github.com/mustafaergan">Optona</vendor>
+
+    <description><![CDATA[
+    <p>See which process is listening on which port and kill it without leaving the IDE. For the
+    "address already in use" moments: a server that did not shut down, a debug session that left its port behind.</p>
+    <ul>
+      <li><b>All listening TCP ports</b> &mdash; port, address, PID, process name and command line in one table.</li>
+      <li><b>Search</b> &mdash; filter by port, PID, process name or any part of the command line.</li>
+      <li><b>Kill</b> &mdash; select one or more rows and kill the processes; nothing is killed without confirmation.</li>
+      <li><b>Kill Process on Port&hellip;</b> &mdash; type a port number in the Tools menu and free it.</li>
+      <li><b>Windows, macOS and Linux</b> &mdash; uses the tools of the operating system; nothing leaves your machine.</li>
+    </ul>
+    <p>Open the <i>Port Killer</i> tool window at the bottom of the IDE.</p>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="Port Killer" anchor="bottom" icon="/icons/portKiller.svg"
+                    factoryClass="com.optona.portkiller.PortKillerToolWindowFactory"/>
+        <notificationGroup id="MyDebug Port Killer" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <action id="MyDebugPortKiller.KillOnPort"
+                class="com.optona.portkiller.KillPortAction"
+                text="Kill Process on Port…"
+                description="Find the process that listens on a port and kill it">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
