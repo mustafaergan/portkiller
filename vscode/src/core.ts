@@ -57,7 +57,9 @@ export async function details(entries: PortEntry[]): Promise<Map<number, Details
     if (pids.length === 0) return result;
     if (WINDOWS) {
         const filter = pids.map(pid => `ProcessId=${pid}`).join(' OR ');
-        const script = `Get-CimInstance Win32_Process -Filter '${filter}' | ForEach-Object { `
+        // UTF-8 output: the console code page (e.g. 857 on Turkish Windows) would garble non-ASCII command lines.
+        const script = '[Console]::OutputEncoding = [Text.Encoding]::UTF8; '
+            + `Get-CimInstance Win32_Process -Filter '${filter}' | ForEach-Object { `
             + `'' + $_.ProcessId + [char]9 + $_.Name + [char]9 + $_.CommandLine }`;
         const output = (await exec(20, 'powershell', ['-NoProfile', '-NonInteractive', '-Command', script])).output;
         for (const line of output.split(/\r?\n/)) {

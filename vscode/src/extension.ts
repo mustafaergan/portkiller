@@ -117,13 +117,17 @@ class PortKillerView implements vscode.WebviewViewProvider {
         view.webview.options = { enableScripts: true, localResourceRoots: [media] };
         view.webview.html = this.html(view.webview, media);
         view.webview.onDidReceiveMessage(async m => {
-            if (m.type === 'ready' || m.type === 'refresh') {
-                await this.refresh();
-            } else if (m.type === 'kill') {
-                await confirmAndKill(m.rows as PortEntry[]);
-                await this.refresh();
-            } else if (m.type === 'copy') {
-                await vscode.env.clipboard.writeText(String(m.text ?? ''));
+            try {
+                if (m.type === 'ready' || m.type === 'refresh') {
+                    await this.refresh();
+                } else if (m.type === 'kill') {
+                    await confirmAndKill(m.rows as PortEntry[]);
+                    await this.refresh();
+                } else if (m.type === 'copy') {
+                    await vscode.env.clipboard.writeText(String(m.text ?? ''));
+                }
+            } catch (e) {
+                vscode.window.showErrorMessage(`${TITLE}: ${message(e)}`);
             }
         });
         view.onDidDispose(() => { this.view = undefined; });

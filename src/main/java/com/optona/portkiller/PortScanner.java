@@ -63,7 +63,10 @@ final class PortScanner {
             if (filter.length() > 0) filter.append(" OR ");
             filter.append("ProcessId=").append(pid);
         }
-        String script = "Get-CimInstance Win32_Process -Filter '" + filter + "' | ForEach-Object { "
+        // UTF-8 output (read back as UTF-8 by exec): the console code page, e.g. 857 on Turkish Windows, would garble
+        // non-ASCII command lines.
+        String script = "[Console]::OutputEncoding = [Text.Encoding]::UTF8; "
+                + "Get-CimInstance Win32_Process -Filter '" + filter + "' | ForEach-Object { "
                 + "'' + $_.ProcessId + [char]9 + $_.CommandLine }";
         try {
             Exec exec = exec(20, "powershell", "-NoProfile", "-NonInteractive", "-Command", script);
